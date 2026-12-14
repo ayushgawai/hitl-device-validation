@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Convenience launcher: run the HITL CLI without installing the package.
+
+Equivalent to ``python -m hitl_device_validation.cli`` but usable straight
+from a source checkout:  ./hitl validate --device so101
+"""
+
+import sys
+
+from hitl_device_validation.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

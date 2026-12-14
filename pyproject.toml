@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hitl-device-validation"
+version = "0.1.0"
+description = "HITL hardware-in-the-loop validation rig for firmware, robot, and device telemetry (simulated)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ayush Gawai" }]
+keywords = ["hitl", "firmware", "telemetry", "robot", "validation", "simulation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+hitl = "hitl_device_validation.cli:main"
+
+[tool.setuptools]
+packages = ["hitl_device_validation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"
